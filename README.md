@@ -11,4 +11,6 @@ A static site with no build step. Everything that gets published is in `site/`.
 - **Colours:** the whole site follows `--hue` and `--soft` at the top of `site/style.css`.
 - **Temporary colour picker:** for development only. To remove it, put the chosen values in `style.css`, then delete `site/theme-picker.js` and its `<script>` line in `site/preview/index.html`. The coming soon page doesn't load it.
 - **Deploy:** every push to `main` or `master` runs `.github/workflows/pages.yml`. Before the first run, set **Settings → Pages → Source** to **GitHub Actions**.
-- **Font:** Archivo, self-hosted under the SIL Open Font License (`site/fonts/LICENSE.txt`).
+- **Fonts:** Archivo for headlines and labels, Onest for reading text. Both are self-hosted under the SIL Open Font License (`site/fonts/LICENSE.txt`).
+- **Sizes:** text sizes, corner radii and section spacing are set once, under "One scale for the whole site" at the top of `site/style.css`.
+- **AI section:** the line of text for each button is in `site/script.js`, and the bead shapes are in `site/model.js`.

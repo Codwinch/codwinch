@@ -53,11 +53,11 @@ form.onsubmit = e => {
 // Product stages
 {
   const text = [
-    'We settle what the product does, who it is for and how its parts fit together.',
-    'We write the software in working pieces, so there is something to try early.',
-    'We check that it does what it should, and fix what it does not.',
-    'We put it in front of the people it was made for, online, in a store or inside your organisation.',
-    'We support it, fix it and keep it up to date for as long as it is in use.'];
+    'We agree what the product should do, who it is for and how its parts fit together.',
+    'We build in working pieces, with AI tools speeding up the routine parts, so there is something to try early.',
+    'We check that everything does what it should, and fix whatever doesn\'t.',
+    'We launch it where its people are: online, in a store or inside your organisation.',
+    'We support it, improve it and keep it current for as long as it is in use.'];
   const steps = [...$('track').querySelectorAll('button')];
   steps.forEach((b, i) => b.onclick = () => { press1(steps, b); $('track').style.setProperty('--i', i); $('step').textContent = text[i]; });
 }
@@ -129,7 +129,20 @@ form.onsubmit = e => {
   pick('ai');
 }
 
-// "Choose this" fills in the contact form's subject
+// AI section: each button forms a bead shape and says how AI can help with that kind of product
+{
+  const info = {
+    app: ['An app can suggest, sort and answer, so people get things done in fewer taps.', 'Talk to us about an app', 'Software or IT services'],
+    game: ['A game can respond to the way each person plays, so no two rounds feel the same.', 'Talk to us about a game', 'Games'],
+    media: ['A film can move faster through its repetitive steps, leaving more time for the story.', 'Talk to us about a film', 'Digital media'],
+    cloud: ['A cloud service can spot patterns in its data and flag problems early.', 'Talk to us about the cloud', 'Software or IT services']
+  };
+  document.querySelectorAll('[data-shape]').forEach(b => b.addEventListener('click', () => {
+    [$('made').textContent, $('take').textContent, $('take').dataset.topic] = info[b.dataset.shape];
+  }));
+}
+
+// Links with data-topic fill in the contact form's subject
 document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => { $('topic').value = a.dataset.topic; }));
 
 // Crate game, in a 480 x 520 space

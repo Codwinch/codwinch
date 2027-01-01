@@ -8,9 +8,10 @@ const setStill = v => { still = v; document.body.classList.toggle('still', v); m
 motion.onclick = () => setStill(!still);
 setStill(still);
 const loop = (el, fn) => {
-  let on = false, prev = 0;
-  const run = now => { if (!on) return; fn(Math.min((now - prev) / 1000, .04), now / 1000); prev = now; requestAnimationFrame(run); };
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; prev = performance.now(); requestAnimationFrame(run); } else if (!e.isIntersecting) on = false; }).observe(el);
+  let on = false, prev = 0, frame = 0;
+  const run = now => { if (!on) return; fn(Math.min((now - prev) / 1000, .04), now / 1000); prev = now; frame = requestAnimationFrame(run); };
+  // Several changes can arrive at once after a fast scroll: only the newest one counts
+  new IntersectionObserver(list => { const seen = list.at(-1).isIntersecting; if (seen === on) return; on = seen; cancelAnimationFrame(frame); if (on) { prev = performance.now(); frame = requestAnimationFrame(run); } }).observe(el);
 };
 const press1 = (all, one) => all.forEach(b => b.setAttribute('aria-pressed', b === one));
 
