@@ -1,6 +1,16 @@
 {
 const $ = id => document.getElementById(id);
 
+// Theme colours for the canvas drawings, read from style.css
+const C = {}, probe = document.createElement('i');
+const readTheme = () => {
+  document.body.append(probe);
+  for (const k of ['k', 'l1', 'l2', 'l3', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'p1', 'p2', 'q1', 'q2']) { probe.style.color = `var(--${k})`; C[k] = getComputedStyle(probe).color; }
+  C.w = '#fff'; probe.remove();
+};
+readTheme();
+addEventListener('themechange', () => { readTheme(); draw(); });
+
 // Menu
 const menu = $('menu'), nav = $('nav');
 const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; };
@@ -111,7 +121,7 @@ const press1 = (all, one) => all.forEach(b => b.setAttribute('aria-pressed', b =
   cv.onpointerup = cv.onpointercancel = () => drag = null;
   const pieces = [], R = [-1, 0, 1];
   R.forEach(x => R.forEach(y => R.forEach(z => pieces.push({ p: [x, y, z], s: .8 + ((x * 7 + y * 13 + z * 5 + 50) % 10) / 12 }))));
-  const faces = [[0, 1, '#9cc6fa'], [0, -1, '#b9d5fb'], [1, 1, '#b3d0f8'], [1, -1, '#ffffff'], [2, 1, '#c5cffb'], [2, -1, '#d9f1fa']];
+  const faces = [[0, 1, 'b1'], [0, -1, 'b3'], [1, 1, 'b3'], [1, -1, 'w'], [2, 1, 'p1'], [2, -1, 'q2']];
   loop(cv, (d, t) => {
     const r = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
     if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
@@ -124,11 +134,11 @@ const press1 = (all, one) => all.forEach(b => b.setAttribute('aria-pressed', b =
     const turn = ([x, y, z]) => { const X = x * ca + z * sa, Z = z * ca - x * sa; return [X, y * cb - Z * sb, Z * cb + y * sb]; };
     const proj = ([x, y, z]) => { const k = 9 / (9 + z * solid); return [W / 2 + x * U * k, H / 2 - 6 + y * U * k]; };
     // grid paper fades out as the drawing becomes solid
-    g.globalAlpha = 1 - solid; g.strokeStyle = '#b9d5fb'; g.lineWidth = 1.5; g.beginPath();
+    g.globalAlpha = 1 - solid; g.strokeStyle = C.b3; g.lineWidth = 1.5; g.beginPath();
     for (let i = -5; i <= 5; i++) { g.moveTo(W / 2 + i * U / 2 - U / 4, H * .06); g.lineTo(W / 2 + i * U / 2 - U / 4, H * .9); g.moveTo(W * .1, H / 2 - 6 + i * U / 2 - U / 4); g.lineTo(W * .9, H / 2 - 6 + i * U / 2 - U / 4); }
     g.stroke();
-    g.globalAlpha = solid * (1 - burst) * .5; g.fillStyle = '#9cc6fa'; g.beginPath(); g.ellipse(W / 2, H * .91, U * 2, U * .28, 0, 0, 7); g.fill();
-    g.globalAlpha = 1; g.lineJoin = 'round'; g.lineWidth = 2.5; g.strokeStyle = '#7fa6d9';
+    g.globalAlpha = solid * (1 - burst) * .5; g.fillStyle = C.b1; g.beginPath(); g.ellipse(W / 2, H * .91, U * 2, U * .28, 0, 0, 7); g.fill();
+    g.globalAlpha = 1; g.lineJoin = 'round'; g.lineWidth = 2.5; g.strokeStyle = C.l2;
     const beat = still ? 1 : 1 + Math.sin(t * 1.6) * .12, half = .5 - burst * .14;
     const list = [];
     for (const { p, s } of pieces) {
@@ -146,9 +156,9 @@ const press1 = (all, one) => all.forEach(b => b.setAttribute('aria-pressed', b =
     list.sort((i, j) => j.depth - i.depth || j.z - i.z);
     for (const f of list) {
       g.beginPath(); f.pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath();
-      g.fillStyle = '#fff'; g.fill(); g.globalAlpha = .15 + solid * .85; g.fillStyle = f.col; g.fill(); g.globalAlpha = 1; g.stroke();
+      g.fillStyle = C.w; g.fill(); g.globalAlpha = .15 + solid * .85; g.fillStyle = C[f.col]; g.fill(); g.globalAlpha = 1; g.stroke();
     }
-    g.fillStyle = '#fff'; g.globalAlpha = burst;
+    g.fillStyle = C.w; g.globalAlpha = burst;
     for (let i = 0; i < 22 && burst; i++) {
       const q = i * 2.4, k = (i * .137 + (still ? 0 : t * .22)) % 1, D = U * (1 + k * 2.6), s = (1 - k) * 9 + 2, X = W / 2 + Math.cos(q) * D * 1.15, Y = H / 2 + Math.sin(q) * D * .8;
       g.beginPath(); g.moveTo(X, Y - s); g.lineTo(X + s, Y); g.lineTo(X, Y + s); g.lineTo(X - s, Y); g.fill();
@@ -171,7 +181,7 @@ document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click
 
 // Crate game, in a 480 x 520 space
 const cv = $('game'), g = cv.getContext('2d'), W = 480, H = 520, BH = 44, GROUND = 490, HANG = 130;
-const cols = [['#a9cefb', '#8fb5e8'], ['#ffffff', '#cfe2fd'], ['#dfe4ff', '#b9c6f7'], ['#d9f1fa', '#a9dcea']];
+const cols = [['b2', 'l3'], ['w', 'b4'], ['p2', 'p1'], ['q2', 'q1']];
 let stack, cur, scrap, playing = false, cam = 0, t = 0, last = 0, best = 0;
 try { best = +localStorage.getItem('codwinch-best') || 0; } catch {}
 
@@ -181,28 +191,28 @@ const swing = () => { cur.x = W / 2 + Math.sin(t) * 165 - cur.w / 2; };
 const topY = () => GROUND - stack.length * BH + cam;
 
 function crate(x, y, w, i) {
-  const [a, b] = cols[i % cols.length];
+  const [a, b] = cols[i % cols.length].map(k => C[k]);
   g.fillStyle = a; g.fillRect(x, y, w, BH);
   g.fillStyle = b; g.fillRect(x, y + BH - 9, w, 9); g.fillRect(x + w - Math.min(9, w), y, Math.min(9, w), BH);
-  g.strokeStyle = '#7fa6d9'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, Math.max(w - 3, 1), BH - 3);
-  if (w > 50) { g.fillStyle = '#7fa6d9'; g.fillRect(x + 14, y + 14, w * .3, 5); g.fillRect(x + 14, y + 24, w * .18, 5); }
+  g.strokeStyle = C.l2; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, Math.max(w - 3, 1), BH - 3);
+  if (w > 50) { g.fillStyle = C.l2; g.fillRect(x + 14, y + 14, w * .3, 5); g.fillRect(x + 14, y + 24, w * .18, 5); }
 }
 function draw() {
   g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
-  g.fillStyle = '#dcebff'; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#f4f9ff'; g.beginPath(); g.arc(W / 2, 300, 190, 0, 7); g.fill();
-  g.fillStyle = '#c3dbfc';
+  g.fillStyle = C.b5; g.fillRect(0, 0, W, H);
+  g.fillStyle = C.b6; g.beginPath(); g.arc(W / 2, 300, 190, 0, 7); g.fill();
+  g.fillStyle = C.b4;
   for (const [x, h, w] of [[0, 150, 70], [84, 100, 60], [330, 120, 54], [396, 180, 84]]) g.fillRect(x, H - h + cam * .3, w, h + 9);
-  g.fillStyle = '#7fa6d9'; g.fillRect(0, GROUND + cam, W, H);
+  g.fillStyle = C.l2; g.fillRect(0, GROUND + cam, W, H);
   stack.forEach((b, i) => crate(b.x, GROUND - (i + 1) * BH + cam, b.w, i));
   scrap.forEach(s => crate(s.x, s.y, s.w, s.i));
-  g.fillStyle = '#7fa6d9'; g.fillRect(0, 22, W, 12);
+  g.fillStyle = C.l2; g.fillRect(0, 22, W, 12);
   if (cur) {
     const c = cur.x + cur.w / 2;
     if (!cur.falling) {
-      g.strokeStyle = '#7fa6d9'; g.lineWidth = 4; g.beginPath(); g.moveTo(c, 40); g.lineTo(c, HANG - 28);
+      g.strokeStyle = C.l2; g.lineWidth = 4; g.beginPath(); g.moveTo(c, 40); g.lineTo(c, HANG - 28);
       g.moveTo(cur.x + 4, HANG); g.lineTo(c, HANG - 28); g.lineTo(cur.x + cur.w - 4, HANG); g.stroke();
-      g.fillStyle = '#9cc6fa'; g.fillRect(c - 20, 16, 40, 24);
+      g.fillStyle = C.b1; g.fillRect(c - 20, 16, 40, 24);
     }
     crate(cur.x, cur.y, cur.w, stack.length);
   }
@@ -218,6 +228,7 @@ function land() {
     return;
   }
   const neat = Math.abs(cur.x - p.x) < 7;
+  if (neat) { const f = $('fan'); f.classList.remove('cheer'); f.getBoundingClientRect(); f.classList.add('cheer'); }
   if (neat) stack.push({ x: p.x, w: p.w });          // near-perfect drops keep their width
   else {
     stack.push({ x, w });
