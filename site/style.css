@@ -202,3 +202,14 @@ footer.band{--bg:var(--b5);display:flex;flex-wrap:wrap;align-items:center;gap:0.
 }
 .still *,.still ::before,.still ::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.cursor{transform:translate(432px,130px)}}
+
+/* Coming soon page: one full window */
+.soon{display:grid;grid-template-rows:auto 1fr auto;min-height:100vh}
+.soon header .btn{min-height:2.750rem;margin:0 0 .3rem auto;padding-block:.3rem}
+.soon .mail a{font-size:clamp(1.250rem,2vw,1.750rem);font-weight:800;text-decoration-color:var(--a1);text-decoration-thickness:.2em;text-underline-offset:.3em}
+.soon .lift{padding-bottom:.75rem}
+.soon footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--g) 1rem;background:var(--b1);font-weight:600}
+.soon #motion{min-height:2.750rem}.soon footer>*{white-space:nowrap}
+.soon h1 span:nth-child(1){background:#fff;margin-left:0}.soon h1 span:nth-child(2){background:var(--b2);margin-left:.5em}.soon h1 span:nth-child(3){background:var(--a1);margin-left:.18em}
+@media(min-width:781px){.soon .hero{min-height:0}.soon h1{font-size:clamp(2.600rem,min(7vw,calc((100vh - 28rem)/3.500)),20rem)}.soon .scene{max-height:calc(100vh - var(--hh) - 8.400rem)}}
+@media(max-width:780px){.soon h1{font-size:min(13vw,6rem)}.soon .lift p{margin-bottom:.2rem}}
