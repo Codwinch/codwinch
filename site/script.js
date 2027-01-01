@@ -58,6 +58,7 @@ const press1 = (all, one) => all.forEach(b => b.setAttribute('aria-pressed', b =
   svg.addEventListener('pointermove', e => {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     tx = Math.max(140, Math.min(400, p.x)); touched = now;
+    if (!still) { const k = (p.x - 300) / 40; $('far-set').style.transform = `translateX(${-k}px)`; $('near-set').style.transform = `translateX(${-k * 2}px)`; }
   });
   loop(svg, (d, t) => {
     now = t;

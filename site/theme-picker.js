@@ -11,17 +11,17 @@ const first = [255, 1];
 const box = document.createElement('aside');
 box.id = 'picker'; box.setAttribute('aria-label', 'Colour theme, for development');
 box.innerHTML = `<style>
-footer.band{padding-bottom:88px!important}
-#picker{position:fixed;left:16px;bottom:16px;z-index:20;width:min(320px,calc(100vw - 32px));font-size:15px;line-height:1.4;pointer-events:none}
+footer.band{padding-bottom:5.5rem!important}
+#picker{position:fixed;left:1rem;bottom:1rem;z-index:20;width:min(20rem,calc(100vw - 2rem));font-size:0.9375rem;line-height:1.4;pointer-events:none}
 #picker>*{pointer-events:auto}
-#picker .open{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 12px;border:2px solid var(--l2);border-radius:24px;background:#fff;font-weight:700}
-#picker .open i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 0deg in oklch longer hue,oklch(.86 .08 0),oklch(.86 .08 360))}
-#picker .panel{margin-bottom:10px;padding:18px;border:2px solid var(--l2);border-radius:24px;background:#fff;max-height:calc(100vh - 110px);overflow:auto}
-#picker .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 14px}
-#picker .sw button{display:grid;justify-items:center;gap:4px;padding:6px 0;border:2px solid transparent;border-radius:14px;background:none;font-size:13px}
-#picker .sw button[aria-pressed=true]{border-color:var(--k)}#picker .sw i{width:36px;height:36px;border-radius:50%}
-#picker .panel input{margin:0 0 4px}#picker #pk-hue::-webkit-slider-runnable-track{background:linear-gradient(90deg in oklch longer hue,oklch(.86 .08 0),oklch(.86 .08 360))}#picker #pk-hue::-moz-range-track{background:linear-gradient(90deg in oklch longer hue,oklch(.86 .08 0),oklch(.86 .08 360))}
-#picker output{display:block;margin-top:6px;font-weight:600}#picker .reset{min-height:44px;margin-top:8px;padding:0 16px;border:0;border-radius:22px;background:var(--b4);font-weight:700}
+#picker .open{display:inline-flex;align-items:center;gap:0.625rem;min-height:3rem;padding:0 1.125rem 0 0.75rem;border:2px solid var(--l2);border-radius:1.5rem;background:#fff;font-weight:700}
+#picker .open i{width:1.625rem;height:1.625rem;border-radius:50%;background:conic-gradient(from 0deg in oklch longer hue,oklch(.86 .08 0),oklch(.86 .08 360))}
+#picker .panel{margin-bottom:0.625rem;padding:1.125rem;border:2px solid var(--l2);border-radius:1.5rem;background:#fff;max-height:calc(100vh - 6.875rem);overflow:auto}
+#picker .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.5rem;margin:0.75rem 0 0.875rem}
+#picker .sw button{display:grid;justify-items:center;gap:0.25rem;padding:0.375rem 0;border:2px solid transparent;border-radius:0.875rem;background:none;font-size:0.8125rem}
+#picker .sw button[aria-pressed=true]{border-color:var(--k)}#picker .sw i{width:2.25rem;height:2.25rem;border-radius:50%}
+#picker .panel input{margin:0 0 0.25rem}#picker #pk-hue::-webkit-slider-runnable-track{background:linear-gradient(90deg in oklch longer hue,oklch(.86 .08 0),oklch(.86 .08 360))}#picker #pk-hue::-moz-range-track{background:linear-gradient(90deg in oklch longer hue,oklch(.86 .08 0),oklch(.86 .08 360))}
+#picker output{display:block;margin-top:0.375rem;font-weight:600}#picker .reset{min-height:2.75rem;margin-top:0.5rem;padding:0 1rem;border:0;border-radius:1.375rem;background:var(--b4);font-weight:700}
 </style>
 <div class="panel" id="pk-panel" hidden><b>Colour theme (development)</b>
 <div class="sw">${themes.map(([n, h]) => `<button data-h="${h}"><i style="background:oklch(${.86 + .05 * Math.max(0, Math.cos((h - 95) * Math.PI / 180))} .075 ${h})"></i>${n}</button>`).join('')}</div>
