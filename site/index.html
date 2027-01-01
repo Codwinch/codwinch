@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Codwinch</title>
+<meta name="claude:search" content="Company website for Codwinch, a software, games and digital media company. Visitors steer an illustrated crane, explore product demos, shape a 3D cube, play a crate-stacking game and write an enquiry. Pastel blue and white, animated.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Codwinch designs and builds software, video games and digital media, and provides IT services to clients in India and abroad.">
+<meta property="og:title" content="Codwinch">
+<meta property="og:description" content="Software, games and digital media, designed and built by one company.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#dcebff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M20 3v8M30 17A11.500 11.500 0 1 0 30 31"/></g></svg>Codwinch</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#software">Software</a><a href="#games">Games</a><a href="#media">Media</a><a href="#research">Research</a><a href="#partner">Work with us</a><a class="btn" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero band" id="top">
+  <div class="say">
+    <h1>We build software, games and digital media</h1>
+    <p>Codwinch designs, develops and runs digital products of its own, and provides IT services to companies, institutions and individuals in India and abroad.</p>
+    <p class="acts"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="#games">Play our crate game</a></p>
+    <div class="lift" role="group" aria-labelledby="liftq"><p id="liftq">Move across the crane to steer it, or change its load:</p>
+      <button data-load="web" aria-pressed="true">Website</button><button data-load="app" aria-pressed="false">App</button><button data-load="pad" aria-pressed="false">Game</button><button data-load="srv" aria-pressed="false">Server</button></div>
+  </div>
+  <svg class="scene" id="crane" viewBox="0 0 680 640" role="img" aria-label="A crane carrying a digital product over a city of pastel blue buildings">
+    <defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3eeff"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f1fa"/><stop offset="1" stop-color="#c5cffb"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b7d3fa"/></linearGradient>
+      <clipPath id="dr"><rect x="540" y="14" width="92" height="58"/></clipPath>
+      <path id="cloud" d="M22 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 42 16 18 18 0 0 1 0 34z"/>
+    </defs>
+    <circle cx="320" cy="340" r="258" fill="url(#sun)"/>
+    <g fill="#fff"><use href="#cloud" class="c1" x="20" y="190"/><use href="#cloud" class="c2" x="380" y="270"/><use href="#cloud" class="c3" x="690" y="170"/></g>
+    <path fill="#cfe2fd" d="M0 640V470h54v-46h70v70h48V396h22v-30h44v30h20v110h60v-64h86v40h54v-92h62v66h48v-38h74v60h38v-52h66v-60h50v84h60v-40h80v70h60v-96h70v60h80v-30h90v202z"/>
+    <path fill="#b9d5fb" d="M0 640v-92h90v-34h64v50h96v-26h104v40h96v-62h70v34h82v-20h78v36h70v-40h90v24h110v-46h80v50h130v-30h80v116z"/>
+    <g class="lights" fill="#fff"><path d="M66 440h10v12H66zM92 440h10v12H92zM206 410h10v12h-10zM468 420h10v12h-10z"/><path d="M92 466h10v12H92zM206 436h10v12h-10zM492 420h10v12h-10zM700 440h10v12h-10z"/><path d="M468 446h10v12h-10zM350 460h10v12h-10zM224 410h10v12h-10zM724 466h10v12h-10z"/></g>
+    <g stroke="#7fa6d9" fill="none" stroke-linecap="round">
+      <path stroke-width="11" d="M548 640V92M616 640V92M60 88h1200M130 46h1130M60 88l70-42"/>
+      <path stroke-width="5" d="M130 46l42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42 42-42 42 42M548 130l68 68-68 68 68 68-68 68 68 68-68 68 68 68"/>
+    </g>
+    <path stroke="#dcebff" stroke-width="3" d="M132 42h1128M543 96v544" fill="none"/>
+    <path id="rope" stroke="#5f88c0" stroke-width="4" fill="none"/>
+    <path d="M540 84l18-72h56l18 72z" fill="#7fa6d9"/><rect x="536" y="14" width="100" height="58" rx="5" fill="url(#metal)"/>
+    <g clip-path="url(#dr)"><path id="wraps" d="M526 14v58M537 14v58M548 14v58M559 14v58M570 14v58M581 14v58M592 14v58M603 14v58M614 14v58M625 14v58M636 14v58M647 14v58" stroke="#8fb5e8" stroke-width="3"/></g>
+    <rect x="526" y="4" width="14" height="78" rx="6" fill="#9cc6fa"/><rect x="632" y="4" width="14" height="78" rx="6" fill="#9cc6fa"/>
+    <g id="trolley"><rect x="-36" y="76" width="72" height="26" rx="7" fill="#9cc6fa"/><circle cx="-20" cy="103" r="9" fill="#fff" stroke="#7fa6d9" stroke-width="3"/><circle cx="20" cy="103" r="9" fill="#fff" stroke="#7fa6d9" stroke-width="3"/></g>
+    <g id="swing">
+      <path id="cable" stroke="#5f88c0" stroke-width="5"/>
+      <g id="hook">
+        <rect x="-16" y="-50" width="32" height="26" rx="6" fill="#9cc6fa"/><path d="M0-24v10a10 10 0 1 1-12 10" fill="none" stroke="#5f88c0" stroke-width="7" stroke-linecap="round"/>
+        <g id="load">
+          <g data-item="web"><path d="M0 2L-120 52M0 2l120 50" stroke="#5f88c0" stroke-width="4"/>
+            <rect x="-140" y="50" width="280" height="172" rx="14" fill="#9cc6fa"/><path d="M-132 82h264v124a8 8 0 0 1-8 8h-248a8 8 0 0 1-8-8z" fill="#fff"/>
+            <circle cx="-118" cy="66" r="5" fill="#fff"/><circle cx="-102" cy="66" r="5" fill="#d9f1fa"/><circle cx="-86" cy="66" r="5" fill="#dfe4ff"/><rect x="-66" y="59" width="186" height="14" rx="7" fill="#dcebff"/>
+            <rect x="-116" y="98" width="112" height="100" rx="6" fill="url(#glass)"/><path d="M-116 184l34-38 24 24 20-18 34 36v4a6 6 0 0 1-6 6h-100a6 6 0 0 1-6-6z" fill="#8fb5e8"/><circle cx="-30" cy="122" r="11" fill="#fff"/>
+            <path d="M14 108h96M14 128h74M14 146h86" stroke="#b9d5fb" stroke-width="8" stroke-linecap="round"/><rect x="10" y="168" width="66" height="28" rx="14" fill="#9cc6fa"/></g>
+          <g data-item="app" hidden><path d="M0 2L-36 52M0 2l36 50" stroke="#5f88c0" stroke-width="4"/>
+            <rect x="-54" y="50" width="108" height="204" rx="20" fill="#8fb5e8"/><rect x="-46" y="58" width="92" height="188" rx="13" fill="#fff"/><path d="M-46 190c26-22 46 16 92-14v57a13 13 0 0 1-13 13h-66a13 13 0 0 1-13-13z" fill="#c5cffb"/><rect x="-32" y="80" width="64" height="44" rx="8" fill="url(#glass)"/><path d="M-30 142h58M-30 158h40" stroke="#b9d5fb" stroke-width="7" stroke-linecap="round"/><circle cy="222" r="11" fill="#fff"/></g>
+          <g data-item="pad" hidden><path d="M0 2L-64 66M0 2l64 64" stroke="#5f88c0" stroke-width="4"/>
+            <g transform="translate(-120 52) scale(1.3)"><path d="M44 8h96c34 0 46 50 44 76-2 22-30 22-42-2H42C30 106 2 106 0 84-2 58 10 8 44 8z" fill="#fff" stroke="#8fb5e8" stroke-width="5"/><path d="M140 8c34 0 46 50 44 76-2 22-30 22-42-2h-20c26-6 36-40 18-74z" fill="#cfe2fd"/><path d="M50 30v28M36 44h28" stroke="#7fa6d9" stroke-width="10" stroke-linecap="round"/><circle cx="132" cy="32" r="7" fill="#9cc6fa"/><circle cx="148" cy="46" r="7" fill="#c5cffb"/><circle cx="116" cy="46" r="7" fill="#a9e0ee"/><circle cx="132" cy="60" r="7" fill="#7fa6d9"/></g></g>
+          <g data-item="srv" hidden><path d="M0 2L-80 52M0 2l80 50" stroke="#5f88c0" stroke-width="4"/>
+            <rect x="-100" y="50" width="200" height="180" rx="14" fill="#8fb5e8"/><g fill="#fff"><rect x="-88" y="62" width="176" height="46" rx="8"/><rect x="-88" y="117" width="176" height="46" rx="8"/><rect x="-88" y="172" width="176" height="46" rx="8"/></g><path d="M-72 85h70M-72 140h70M-72 195h70" stroke="#cfe2fd" stroke-width="9" stroke-linecap="round"/><g class="lights" fill="#9cc6fa"><path d="M34 78h14v14H34zM58 133h14v14H58z"/><path d="M58 78h14v14H58zM34 188h14v14H34z"/><path d="M34 133h14v14H34zM58 188h14v14H58z"/></g></g>
+        </g>
+      </g>
+    </g>
+    <path d="M-1400 630h2900v12h-2900z" fill="#8fb5e8"/>
+    <g fill="#fff" stroke="#8fb5e8" stroke-width="4"><rect x="70" y="566" width="120" height="64" rx="8"/><rect x="200" y="566" width="120" height="64" rx="8" fill="#dfe4ff"/><rect x="132" y="500" width="120" height="64" rx="8" fill="#d9f1fa"/><rect x="420" y="546" width="92" height="84" rx="8" fill="#dcebff"/></g>
+    <path d="M88 588h50M88 604h30M218 588h50M218 604h30M150 522h50M150 538h30M438 570h40M438 588h24" stroke="#8fb5e8" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<section class="band" id="software">
+  <div class="top"><h2>Software and IT services</h2><p>Some of what we make we own, operate and license. The rest we build for clients. Pick a product type to see it running.</p></div>
+  <div class="lab">
+    <div role="tablist" aria-label="What we build" aria-orientation="vertical" id="tabs">
+      <button role="tab" id="t-app" aria-controls="p-app" aria-selected="true">Mobile apps</button><button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">Web apps and websites</button><button role="tab" id="t-ent" aria-controls="p-ent" aria-selected="false" tabindex="-1">Enterprise software</button><button role="tab" id="t-saas" aria-controls="p-saas" aria-selected="false" tabindex="-1">SaaS platforms</button><button role="tab" id="t-cloud" aria-controls="p-cloud" aria-selected="false" tabindex="-1">Cloud applications</button>
+    </div>
+    <div class="stage">
+      <div role="tabpanel" id="p-app" aria-labelledby="t-app"><svg viewBox="0 0 600 340" aria-hidden="true"><g transform="translate(225 14)"><rect width="150" height="312" rx="26" fill="#8fb5e8"/><rect x="9" y="9" width="132" height="294" rx="19" fill="#fff"/><svg x="9" y="40" width="132" height="225" viewBox="0 0 132 225"><g class="feed" fill="#dcebff"><rect x="12" y="6" width="108" height="66" rx="10"/><rect x="12" y="82" width="108" height="66" rx="10" fill="#dfe4ff"/><rect x="12" y="158" width="108" height="66" rx="10" fill="#d9f1fa"/><rect x="12" y="234" width="108" height="66" rx="10"/><rect x="12" y="310" width="108" height="66" rx="10" fill="#dfe4ff"/><rect x="12" y="386" width="108" height="66" rx="10" fill="#d9f1fa"/></g></svg><rect x="48" y="18" width="54" height="10" rx="5" fill="#cfe2fd"/><circle cx="75" cy="284" r="12" fill="#9cc6fa"/><circle class="tap" cx="75" cy="284" r="12" fill="none" stroke="#7fa6d9" stroke-width="3"/></g><g class="bob"><rect x="420" y="86" width="130" height="58" rx="14" fill="#fff"/><circle cx="448" cy="115" r="13" fill="#9cc6fa"/><path d="M474 107h56M474 123h36" stroke="#cfe2fd" stroke-width="8" stroke-linecap="round"/></g><g class="bob late"><rect x="52" y="176" width="130" height="58" rx="14" fill="#fff"/><circle cx="80" cy="205" r="13" fill="#c5cffb"/><path d="M106 197h56M106 213h36" stroke="#cfe2fd" stroke-width="8" stroke-linecap="round"/></g></svg><p>Apps for phones and tablets, from first release to the updates that follow.</p></div>
+      <div role="tabpanel" id="p-web" aria-labelledby="t-web" hidden><svg viewBox="0 0 600 340" aria-hidden="true"><rect x="70" y="20" width="460" height="300" rx="16" fill="#8fb5e8"/><path d="M80 56h440v240a14 14 0 0 1-14 14H94a14 14 0 0 1-14-14z" fill="#fff"/><circle cx="94" cy="38" r="6" fill="#fff"/><circle cx="114" cy="38" r="6" fill="#dcebff"/><rect x="140" y="30" width="370" height="16" rx="8" fill="#dcebff"/><rect class="grow" x="104" y="80" width="392" height="96" rx="10" fill="#dcebff"/><rect class="grow d1" x="104" y="192" width="120" height="96" rx="10" fill="#dfe4ff"/><rect class="grow d2" x="240" y="192" width="120" height="96" rx="10" fill="#d9f1fa"/><rect class="grow d3" x="376" y="192" width="120" height="96" rx="10" fill="#dfe4ff"/><path d="M128 108h150M128 128h100" stroke="#9cc6fa" stroke-width="10" stroke-linecap="round"/><rect x="390" y="112" width="84" height="34" rx="17" fill="#9cc6fa"/><path class="cursor" d="M0 0l0 30 8-7 6 13 7-3-6-13h11z" fill="#fff" stroke="#5f88c0" stroke-width="3" stroke-linejoin="round"/></svg><p>Websites people visit, and web applications they get work done in.</p></div>
+      <div role="tabpanel" id="p-ent" aria-labelledby="t-ent" hidden><svg viewBox="0 0 600 340" aria-hidden="true"><rect x="60" y="20" width="480" height="300" rx="16" fill="#fff"/><path d="M76 20h54v300H76a16 16 0 0 1-16-16V36a16 16 0 0 1 16-16z" fill="#9cc6fa"/><path d="M80 60h30M80 90h30M80 120h30M80 150h30" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M160 282h200" stroke="#cfe2fd" stroke-width="4"/><g fill="#b9d5fb"><rect class="rise" x="168" y="150" width="28" height="130" rx="6"/><rect class="rise d1" x="208" y="110" width="28" height="170" rx="6" fill="#c5cffb"/><rect class="rise d2" x="248" y="170" width="28" height="110" rx="6"/><rect class="rise d3" x="288" y="84" width="28" height="196" rx="6" fill="#c5cffb"/><rect class="rise" x="328" y="130" width="28" height="150" rx="6"/></g><circle cx="450" cy="112" r="48" fill="none" stroke="#dcebff" stroke-width="22"/><circle class="ring" cx="450" cy="112" r="48" fill="none" stroke="#9cc6fa" stroke-width="22" pathLength="100" stroke-dasharray="70 30" transform="rotate(-90 450 112)"/><path class="flow" d="M392 210h116M392 236h116M392 262h116" stroke="#b9d5fb" stroke-width="10" stroke-linecap="round" stroke-dasharray="60 18"/></svg><p>Systems that bring an organisation's teams, records and processes together.</p></div>
+      <div role="tabpanel" id="p-saas" aria-labelledby="t-saas" hidden><svg viewBox="0 0 600 340" aria-hidden="true"><g class="flow" fill="none" stroke="#9cc6fa" stroke-width="5" stroke-dasharray="10 12"><path d="M300 170L110 74M300 170l190-96M300 170L110 266M300 170l190 96"/></g><rect class="pulse" x="220" y="108" width="160" height="124" rx="20" fill="#9cc6fa"/><path d="M252 146h96M252 170h96M252 194h60" stroke="#fff" stroke-width="11" stroke-linecap="round"/><g fill="#fff"><rect x="44" y="34" width="132" height="80" rx="14"/><rect x="424" y="34" width="132" height="80" rx="14"/><rect x="44" y="226" width="132" height="80" rx="14"/><rect x="424" y="226" width="132" height="80" rx="14"/></g><g fill="#c5cffb"><circle cx="76" cy="74" r="15"/><circle cx="456" cy="74" r="15" fill="#a9e0ee"/><circle cx="76" cy="266" r="15" fill="#a9e0ee"/><circle cx="456" cy="266" r="15"/></g><path d="M104 66h48M104 84h30M484 66h48M484 84h30M104 258h48M104 276h30M484 258h48M484 276h30" stroke="#dcebff" stroke-width="8" stroke-linecap="round"/></svg><p>One platform that many customers subscribe to, which we run and keep current.</p></div>
+      <div role="tabpanel" id="p-cloud" aria-labelledby="t-cloud" hidden><svg viewBox="0 0 600 340" aria-hidden="true"><g class="flow" stroke="#8fb5e8" stroke-width="6" stroke-dasharray="10 14"><path d="M150 262V150M300 262V160M450 262V150"/></g><g class="bob"><use href="#cloud" transform="translate(120 10) scale(2.5)" fill="#fff"/><path d="M262 92l38-36 38 36M300 60v72" fill="none" stroke="#9cc6fa" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#9cc6fa"><rect x="100" y="256" width="100" height="64" rx="10"/><rect x="250" y="256" width="100" height="64" rx="10" fill="#c5cffb"/><rect x="400" y="256" width="100" height="64" rx="10"/></g><path d="M118 278h64M118 298h40M268 278h64M268 298h40M418 278h64M418 298h40" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg><p>Applications that run in the cloud and are reached from any connected device.</p></div>
+    </div>
+  </div>
+  <h3 class="sub">What we do for clients</h3>
+  <dl class="svc"><div><dt>Custom development</dt><dd>Software written for one organisation and the way it works.</dd></div><div><dt>Architecture and consultancy</dt><dd>Technology advice and system design before the build begins.</dd></div><div><dt>System integration</dt><dd>Connecting the tools you already run so they share data.</dd></div><div><dt>Cloud computing</dt><dd>Moving to the cloud, and running well once you are there.</dd></div><div><dt>Data and databases</dt><dd>Data processing and database management.</dd></div><div><dt>Automation and AI</dt><dd>Business process automation, artificial intelligence and machine learning.</dd></div><div><dt>Support and maintenance</dt><dd>Technical support, fixes and updates after release.</dd></div></dl>
+  <div class="path"><h3 class="sub">How a product moves forward</h3>
+    <div class="track" id="track"><span class="crate" aria-hidden="true"></span><button aria-pressed="true">Design</button><button aria-pressed="false">Develop</button><button aria-pressed="false">Test</button><button aria-pressed="false">Release</button><button aria-pressed="false">Maintain</button></div>
+    <p id="step" role="status">We settle what the product does, who it is for and how its parts fit together.</p></div>
+</section>
+
+<section class="band" id="games">
+  <div class="play">
+    <canvas id="game" width="480" height="520" role="img" aria-label="Crate stacking game. Use the button below to drop each crate."></canvas>
+    <div class="bar"><button class="btn" id="drop">Start game</button><p id="score" role="status">Stack crates as high as you can</p></div>
+  </div>
+  <div>
+    <h2>Games and interactive entertainment</h2>
+    <p>We design, develop and publish games, and run the platforms they are played on. This one is small: a crate swings from the winch, and you choose when to let go.</p>
+    <ul class="big"><li>Mobile games</li><li>Computer games</li><li>Online games</li><li>Gaming platforms</li><li>Simulations</li><li>Virtual experiences</li></ul>
+  </div>
+</section>
+
+<section class="band" id="media">
+  <div class="top"><h2>Digital media, from flat drawing to finished effect</h2><p>Our creative work covers animation, graphics, visual effects, multimedia production and digital content, for entertainment and for communication.</p></div>
+  <div class="studio">
+    <div class="cube"><canvas id="cube" role="img" aria-label="A cube that changes from a flat drawing to a solid 3D model to a burst of pieces as the slider moves"></canvas><p>Drag the cube to turn it</p></div>
+    <div><label for="morph">Slide from drawing to effect</label><input type="range" id="morph" min="0" max="200" value="100">
+      <div class="kinds" id="kinds"><button data-v="0"><b>2D graphics</b>Digital design, illustration and two-dimensional animation.</button><button data-v="100"><b>3D graphics</b>Models, materials, lighting and three-dimensional animation.</button><button data-v="200"><b>Visual effects</b>Effects and compositing that bring a scene to life.</button></div></div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="top"><h2>Research that ends in a product</h2><p>We research and develop in emerging technology, with the aim of putting what works into products and services people can use.</p></div>
+  <div class="hubs">
+    <svg id="hub" viewBox="0 0 500 500" aria-hidden="true"><circle class="orbit" cx="250" cy="250" r="178" fill="none" stroke="#b9d5fb" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/><g class="flow wires" fill="none" stroke="#8fb5e8" stroke-dasharray="10 12"><path data-k="ai" d="M250 72L250 250"/><path data-k="iot" d="M419 195L250 250"/><path data-k="emb" d="M355 394L250 250"/><path data-k="aut" d="M145 394L250 250"/><path data-k="cld" d="M81 195L250 250"/></g><circle class="pulse" cx="250" cy="250" r="68" fill="#9cc6fa"/><text x="250" y="257" text-anchor="middle">Product</text><g data-k="ai" transform="translate(250 72)"><g class="node"><circle r="46" fill="#fff"/><g transform="scale(1.25)" fill="none" stroke="#5f88c0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-12" cy="-10" r="6"/><circle cx="12" cy="-10" r="6"/><circle cy="12" r="6"/><path d="M-12-10h24L0 12z"/></g></g></g><g data-k="iot" transform="translate(419 195)"><g class="node"><circle r="46" fill="#fff"/><g transform="scale(1.25)" fill="none" stroke="#5f88c0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-18-4a26 26 0 0 1 36 0M-10 5a14 14 0 0 1 20 0"/><circle cy="14" r="3"/></g></g></g><g data-k="emb" transform="translate(355 394)"><g class="node"><circle r="46" fill="#fff"/><g transform="scale(1.25)" fill="none" stroke="#5f88c0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-11-11h22v22h-22zM-5-11v-8M5-11v-8M-5 11v8M5 11v8M-11-5h-8M-11 5h-8M11-5h8M11 5h8"/></g></g></g><g data-k="aut" transform="translate(145 394)"><g class="node"><circle r="46" fill="#fff"/><g transform="scale(1.25)" fill="none" stroke="#5f88c0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16-6A17 17 0 0 0-15-8M-16 6A17 17 0 0 0 15 8M17-16v11H6M-17 16V5H-6"/></g></g></g><g data-k="cld" transform="translate(81 195)"><g class="node"><circle r="46" fill="#fff"/><g transform="scale(1.25)" fill="none" stroke="#5f88c0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 11a9 9 0 0 1 0-18 13 13 0 0 1 24 2 8 8 0 0 1 0 16z"/></g></g></g></svg>
+    <div class="tech" id="tech"><button data-k="ai" aria-pressed="true"><b>Artificial intelligence and machine learning</b>Software that learns from data and supports decisions.</button><button data-k="iot" aria-pressed="false"><b>Internet of Things</b>Connected devices that report and respond.</button><button data-k="emb" aria-pressed="false"><b>Embedded systems</b>Code that runs inside the hardware itself.</button><button data-k="aut" aria-pressed="false"><b>Automation</b>Routine work handed over to machines.</button><button data-k="cld" aria-pressed="false"><b>Cloud technologies</b>Services that scale with the people using them.</button></div>
+  </div>
+</section>
+
+<section class="band" id="partner">
+  <h2>Ways to work with us</h2>
+  <dl class="ways">
+    <div><dt>Commission a project</dt><dd>You have a product, game or system in mind and want it designed and built. <a href="#contact" data-topic="Software or IT services">Choose this</a></dd></div>
+    <div><dt>License or subscribe</dt><dd>You want to use software or technology we have developed, under licence or by subscription. <a href="#contact" data-topic="Licensing or partnership">Choose this</a></dd></div>
+    <div><dt>Outsource to us</dt><dd>You need a team to take on development, platform operations, maintenance or support. <a href="#contact" data-topic="Software or IT services">Choose this</a></dd></div>
+    <div><dt>Partner with us</dt><dd>You want to collaborate, distribute a product or form a joint venture, in India or abroad. <a href="#contact" data-topic="Licensing or partnership">Choose this</a></dd></div>
+  </dl>
+</section>
+
+<section class="band" id="contact">
+  <div><h2>Tell us what you want to build</h2><p>A few lines are enough to begin: what it is, who it is for and when you need it.</p><p id="mail"></p></div>
+  <!-- Put the company's contact address in data-email to switch the form on. -->
+  <form id="form" data-email="">
+    <label for="name">Your name</label><input id="name" autocomplete="name" required>
+    <label for="topic">What it's about</label>
+    <select id="topic"><option>Software or IT services</option><option>Games</option><option>Digital media</option><option>Research and development</option><option>Licensing or partnership</option><option>Something else</option></select>
+    <label for="note">Your project</label><textarea id="note" rows="5" required></textarea>
+    <button class="btn" id="send">Write the email</button><p id="hint" role="status">This opens your email app with the message filled in.</p>
+  </form>
+</section>
+</main>
+
+<footer class="band"><a class="logo" href="#top">Codwinch</a><p>Software, games and digital media</p><button id="motion" aria-pressed="false">Pause animation</button><p>© <span id="year">2027</span> Codwinch</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
